@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { formatPrice, offerStatusLabels, offerTypeLabels } from "@/lib/format";
-import { Badge, card, formatDate, GREEN, MUTED, primaryButton, Shell, TEXT } from "../dashboard/ui";
+import { Badge, card, formatDate, ghostButton, GREEN, MUTED, primaryButton, Shell, TEXT } from "../dashboard/ui";
 import OfferActions from "./offer-actions";
 
 export const dynamic = "force-dynamic";
@@ -63,6 +63,16 @@ export default async function SellPage() {
           Nouvelle offre
         </a>
       </div>
+
+      <section style={{ ...card, display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px", flexWrap: "wrap" }}>
+        <div style={{ fontSize: "14px", lineHeight: 1.5 }}>
+          <strong style={{ color: TEXT }}>Certificat pro</strong>
+          <div style={{ color: MUTED }}>Un badge visible sur toutes vos offres, après examen par l&apos;équipe.</div>
+        </div>
+        <a href="/abonnement" style={ghostButton}>
+          Découvrir
+        </a>
+      </section>
 
       {offers.length === 0 ? (
         <section style={card}>
