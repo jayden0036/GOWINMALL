@@ -49,5 +49,6 @@ export const config = {
     "/portefeuille/:path*",
     "/notifications/:path*",
     "/affiliation/:path*",
+    "/abonnement/:path*",
   ],
 };

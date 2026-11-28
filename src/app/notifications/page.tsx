@@ -20,6 +20,8 @@ function target(n: Notification): string | null {
   if (n.data?.mission_id) return `/missions/${n.data.mission_id}`;
   if (n.data?.order_id) return `/commandes/${n.data.order_id}`;
   if (n.type === "affiliate_reward") return "/affiliation";
+  if (n.type === "pro_requested") return "/admin/abonnements";
+  if (n.type.startsWith("pro_")) return "/abonnement";
   return null;
 }
 

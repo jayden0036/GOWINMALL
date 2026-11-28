@@ -52,7 +52,8 @@ export default async function AdminBadgesPage() {
     supabase.from("badge_types").select("key, label, description").order("sort_order"),
   ]);
   const sellers = (sellersRes.data ?? []) as Seller[];
-  const types = (typesRes.data ?? []) as BadgeType[];
+  const allTypes = (typesRes.data ?? []) as BadgeType[];
+  const types = allTypes.filter((t) => t.key !== "certificat_pro");
 
   return (
     <Frame>
@@ -64,11 +65,14 @@ export default async function AdminBadgesPage() {
       </p>
 
       <div style={{ ...card, background: "#17251f", color: "#c5d4cc", fontSize: "13px", lineHeight: 1.6 }}>
-        {types.map((t) => (
+        {allTypes.map((t) => (
           <div key={t.key}>
             <strong style={{ color: "white" }}>{t.label}</strong> : {t.description}
           </div>
         ))}
+        <div style={{ marginTop: "8px" }}>
+          Le Certificat pro se gère dans <a href="/admin/abonnements" style={{ color: "#f5a623", fontWeight: 700 }}>Abonnements Pro</a>.
+        </div>
       </div>
 
       {sellers.length === 0 ? (
