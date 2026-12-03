@@ -68,9 +68,9 @@ const icons = {
 const categories = [
   { icon: icons.box, name: "Produits physiques", description: "Achetez et vendez des articles", href: "/catalogue?type=physical" },
   { icon: icons.briefcase, name: "Services", description: "Proposez vos compétences", href: "/catalogue?type=service" },
-  { icon: icons.clipboard, name: "Missions", description: "Réalisez des missions rémunérées", href: "" },
+  { icon: icons.clipboard, name: "Missions", description: "Réalisez des missions rémunérées", href: "/missions" },
   { icon: icons.screen, name: "Produits digitaux", description: "Guides, formations et fichiers numériques", href: "/catalogue?type=digital" },
-  { icon: icons.network, name: "Affiliation", description: "Gagnez sur les ventes recommandées", href: "" },
+  { icon: icons.network, name: "Affiliation", description: "Gagnez sur les ventes recommandées", href: "/affiliation" },
   { icon: icons.trend, name: "Opportunités", description: "Offres de travail en ligne et à distance", href: "/opportunites" },
 ];
 
@@ -94,6 +94,7 @@ export default function Home() {
             <a href="#accueil">Accueil</a>
             <a href="/catalogue">Catalogue</a>
             <a href="/opportunites">Opportunités</a>
+            <a href="/missions">Missions</a>
             <a href="/comment-ca-marche">Comment ça marche</a>
           </nav>
 
