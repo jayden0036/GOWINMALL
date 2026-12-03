@@ -8,10 +8,10 @@ export default function ConditionsPage() {
       <article style={{ maxWidth: "720px", margin: "auto", background: "white", padding: "30px 22px", borderRadius: "18px", lineHeight: 1.7, color: "#26352d" }}>
         <a href="/" style={{ color: "#087443", fontWeight: 700, textDecoration: "none" }}>← GOWINMALL</a>
         <h1 style={{ color: "#087443" }}>Conditions d&apos;utilisation</h1>
-        <p style={{ color: "#68766e", fontSize: "14px" }}>Dernière mise à jour : 14 novembre 2026</p>
+        <p style={{ color: "#68766e", fontSize: "14px" }}>Dernière mise à jour : 3 décembre 2026</p>
 
         <h2>1. Objet</h2>
-        <p>GOWINMALL est une plateforme en développement destinée à connecter des personnes, des entreprises et des entrepreneurs. Certaines fonctionnalités (achat, vente, services, missions, affiliation) ne sont pas encore disponibles. L&apos;utiliser implique d&apos;accepter les présentes conditions.</p>
+        <p>GOWINMALL est une plateforme en développement destinée à connecter des personnes, des entreprises et des entrepreneurs. Ses fonctionnalités (achat, vente, services, missions, affiliation, badges) peuvent évoluer, être limitées ou être suspendues. L&apos;utiliser implique d&apos;accepter les présentes conditions.</p>
 
         <h2>2. Compte</h2>
         <p>Vous devez être majeur selon la loi de votre pays et fournir des informations exactes. Votre adresse e-mail doit être confirmée grâce au lien reçu par e-mail avant d&apos;accéder à votre espace. Vous êtes responsable de la confidentialité de votre mot de passe.</p>
@@ -37,7 +37,16 @@ export default function ConditionsPage() {
         <p>GOWINMALL reverse au vendeur le prix de vente moins la commission, sur les coordonnées de reversement qu&apos;il a indiquées : pour un produit digital, après la confirmation du paiement ; pour un produit physique ou un service, après la confirmation de réception par l&apos;acheteur. Le vendeur est responsable de l&apos;exactitude de ses coordonnées.</p>
         <p>Une commande peut être annulée par l&apos;acheteur tant qu&apos;il n&apos;a pas déclaré son paiement. Après cette étape, ou en cas de problème avec une commande, contactez l&apos;équipe GOWINMALL.</p>
 
-        <h2>9. Contact</h2>
+        <h2>9. Missions</h2>
+        <p>Un client publie une mission avec un prix. Les personnes dont l&apos;identité est vérifiée peuvent postuler, et le client choisit l&apos;une d&apos;elles. Le client paie ensuite GOWINMALL, qui vérifie le paiement ; le travailleur ne commence qu&apos;après cette confirmation. Une fois le travail validé par le client, GOWINMALL reverse au travailleur le prix de la mission moins la commission en vigueur au moment du choix du travailleur, sur les coordonnées de reversement qu&apos;il a indiquées. Si la commande est annulée avant la validation, la mission peut être rouverte. En cas de problème, contactez l&apos;équipe GOWINMALL.</p>
+
+        <h2>10. Affiliation</h2>
+        <p>Chaque utilisateur dispose d&apos;un lien de parrainage personnel. Lorsqu&apos;une personne parrainée termine une commande ou une mission, le parrain reçoit une part de la commission de GOWINMALL sur cette commande (30 % actuellement), pendant les 6 mois qui suivent l&apos;inscription de la personne parrainée. Aucune récompense n&apos;est versée pour une simple inscription, ni pour ses propres commandes. La récompense est annulée si la commande est annulée ou remboursée. Les récompenses sont versées par l&apos;équipe GOWINMALL, comme les reversements. La création de faux comptes ou le parrainage de soi-même entraîne la perte des récompenses et peut entraîner la suspension du compte. Ces conditions peuvent évoluer.</p>
+
+        <h2>11. Badges et abonnement Pro</h2>
+        <p>GOWINMALL peut attribuer à des vendeurs des badges visibles sur leurs offres (par exemple « Vendeur fidèle » ou « Formateur pro ») et peut les retirer en cas de manquement. Le badge « Certificat pro » est un abonnement payant, de 15 $ par période de 30 jours, réglé à GOWINMALL par Mobile Money. Il est activé après la vérification du paiement et l&apos;examen du profil et des offres du vendeur. GOWINMALL peut refuser une demande ; si le vendeur a payé, il est remboursé. Le badge prend fin à la fin de la période payée, sans renouvellement automatique : le vendeur doit demander lui-même le renouvellement.</p>
+
+        <h2>12. Contact</h2>
         <p>Pour toute question : {CONTACT}</p>
       </article>
     </main>

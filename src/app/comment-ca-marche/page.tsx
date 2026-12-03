@@ -33,11 +33,21 @@ const sellerSteps = [
 ];
 
 const goodToKnow = [
-  "Vous payez GOWINMALL, pas directement le vendeur.",
+  "Vous payez GOWINMALL, pas directement le vendeur. Ne payez jamais en dehors du site.",
+  "Personne ne peut garantir un revenu : vos gains dépendent de votre travail.",
+  "Les reversements sont envoyés à la main par l'équipe : un délai est possible.",
   "Les frais éventuels de l'opérateur Mobile Money (envoi, retrait) ne sont pas inclus dans les commissions ci-dessus.",
   "Le paiement est vérifié par l'équipe : un délai est possible avant la confirmation.",
   "Vous pouvez annuler une commande tant que vous n'avez pas déclaré votre paiement. Ensuite, contactez l'équipe.",
   "Les conditions complètes sont dans les conditions d'utilisation.",
+];
+
+const missionSteps = [
+  "Un client publie une mission avec son prix (rubrique Missions).",
+  "Les personnes dont l'identité est vérifiée postulent, et le client choisit celle qu'il préfère.",
+  "Le client paie GOWINMALL, puis l'équipe vérifie le paiement. Le travailleur commence seulement après cette confirmation.",
+  "Le travailleur livre, puis le client valide le travail.",
+  "GOWINMALL reverse au travailleur le prix de la mission moins la commission du type « Service » indiquée ci-dessus.",
 ];
 
 export default async function HowItWorksPage() {
@@ -47,6 +57,15 @@ export default async function HowItWorksPage() {
     .select("offer_type, rate_bps")
     .order("offer_type");
   const fees = data ?? [];
+  const { data: settingsData } = await supabase
+    .from("platform_settings")
+    .select("key, int_value")
+    .in("key", ["affiliate_share_bps", "affiliate_window_months", "pro_price_usd_cents", "pro_period_days"]);
+  const settings = new Map((settingsData ?? []).map((s) => [s.key as string, Number(s.int_value)]));
+  const sharePct = (settings.get("affiliate_share_bps") ?? 3000) / 100;
+  const months = settings.get("affiliate_window_months") ?? 6;
+  const proPrice = settings.get("pro_price_usd_cents") ?? 1500;
+  const proDays = settings.get("pro_period_days") ?? 30;
   const example = 10000; // 100 $ exprimé en cents
 
   return (
@@ -99,6 +118,42 @@ export default async function HowItWorksPage() {
           <div style={{ fontSize: "12px", color: "#68766e", marginTop: "6px" }}>
             Ces tarifs peuvent évoluer ; le tarif appliqué à une commande est celui en vigueur au moment où elle est passée.
           </div>
+        </div>
+
+        <div style={card}>
+          <h2 style={{ margin: "0 0 10px", fontSize: "18px", color: "#172d22" }}>Pour faire des missions</h2>
+          <ol style={{ margin: 0, paddingLeft: "20px", fontSize: "14px", lineHeight: 1.8, color: "#26352d" }}>
+            {missionSteps.map((s) => (
+              <li key={s}>{s}</li>
+            ))}
+          </ol>
+        </div>
+
+        <div style={card}>
+          <h2 style={{ margin: "0 0 10px", fontSize: "18px", color: "#172d22" }}>Votre portefeuille et vos notifications</h2>
+          <p style={{ margin: 0, fontSize: "14px", lineHeight: 1.8, color: "#26352d" }}>
+            La page Portefeuille montre où en est votre argent : <strong>en attente</strong> (le client a payé, le travail n&apos;est pas encore validé),{" "}
+            <strong>à recevoir</strong> (validé : GOWINMALL doit vous l&apos;envoyer) et <strong>déjà reçu</strong>. Le portefeuille est un affichage : il ne garde pas votre argent.
+            La petite cloche vous prévient à chaque étape (paiement confirmé, travail livré, reversement envoyé).
+          </p>
+        </div>
+
+        <div style={card}>
+          <h2 style={{ margin: "0 0 10px", fontSize: "18px", color: "#172d22" }}>Affiliation</h2>
+          <p style={{ margin: 0, fontSize: "14px", lineHeight: 1.8, color: "#26352d" }}>
+            Chaque utilisateur a un lien personnel (rubrique Affiliation). Quand une personne que vous avez parrainée termine une commande ou une mission, vous recevez{" "}
+            {sharePct.toLocaleString("fr-FR")} % de la commission de GOWINMALL sur cette commande, pendant {months} mois après son inscription. Aucune récompense pour une simple
+            inscription, ni pour vos propres commandes. Les récompenses sont versées par l&apos;équipe.
+          </p>
+        </div>
+
+        <div style={card}>
+          <h2 style={{ margin: "0 0 10px", fontSize: "18px", color: "#172d22" }}>Badges et confiance</h2>
+          <p style={{ margin: 0, fontSize: "14px", lineHeight: 1.8, color: "#26352d" }}>
+            Tous les vendeurs ont leur identité vérifiée. L&apos;équipe peut en plus reconnaître les plus sérieux avec des badges : <strong>Vendeur fidèle</strong> (nombreuses ventes réussies),{" "}
+            <strong>Formateur pro</strong> et <strong>Prestataire pro</strong>. Le <strong>Certificat pro</strong> est un abonnement ({formatPrice(proPrice, "USD")} pour {proDays} jours) :
+            il n&apos;est activé qu&apos;après examen du profil et des offres du vendeur. C&apos;est un abonnement, pas une ancienneté.
+          </p>
         </div>
 
         <div style={{ ...card, background: "#edf7f0" }}>
